@@ -284,7 +284,7 @@ fn the_schema_agrees_with_the_parser() {
         ("[shortcuts]\nf1 = { open = \"org.mozilla.firefox\" }", true),
         ("[shortcuts]\nf1 = { open = \"Firefox\" }", false),
         (
-            "[shortcuts]\nf1 = { toggle_connection = \"f8-8f-07-40-54-34\" }",
+            "[shortcuts]\nf1 = { toggle_connection = \"aa-bb-cc-dd-ee-ff\" }",
             true,
         ),
         ("[shortcuts]\nf1 = { bluetooth = \"x\" }", false),

@@ -306,7 +306,7 @@ mod tests {
             ]
         );
         assert_eq!(
-            command(r#"[{ press = "ctrl-shift-tab" }, { open = "org.mozilla.firefox" }, { force_quit = "com.apple.Music" }, { toggle_connection = "f8-8f-07-40-54-34" }]"#)
+            command(r#"[{ press = "ctrl-shift-tab" }, { open = "org.mozilla.firefox" }, { force_quit = "com.apple.Music" }, { toggle_connection = "aa-bb-cc-dd-ee-ff" }]"#)
                 .unwrap()
                 .len(),
             4

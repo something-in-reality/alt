@@ -23,7 +23,7 @@ f10 = { press = "brightness_up" }
 ctrl-t = { type = "✓" }
 home = { open = "org.mozilla.firefox" }
 end = { open = "com.mitchellh.ghostty" }
-alt-b = { toggle_connection = "f8-8f-07-40-54-34" }
+alt-b = { toggle_connection = "aa-bb-cc-dd-ee-ff" }
 cmd-home = { resize = { width = 100 } }
 cmd-end = { resize = { width = -100 } }
 ctrl-alt-arrow_left = { tile = "left" }

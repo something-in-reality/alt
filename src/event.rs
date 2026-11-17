@@ -214,7 +214,7 @@ mod tests {
             (
                 GHOSTTY,
                 "alt-b",
-                r#"{ toggle_connection = "f8-8f-07-40-54-34" }"#,
+                r#"{ toggle_connection = "aa-bb-cc-dd-ee-ff" }"#,
             ),
             (GHOSTTY, "cmd-home", "{ resize = { width = 100 } }"),
             (GHOSTTY, "cmd-end", "{ resize = { width = -100 } }"),
