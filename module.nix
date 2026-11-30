@@ -1,7 +1,8 @@
 # nix-darwin module: the alt app as a launchd agent at login, reading
 # $XDG_CONFIG_HOME/alt/config.toml. Activation copies the app to the package's `bundle` path and
-# signs it with rcodesign under an identity derived from `seed`: every build meets one designated
-# requirement, so its Accessibility permission survives rebuilds. The configuration's JSON Schema
+# signs it with rcodesign under an identity derived from `seed`, a file activation writes on the
+# machine when it is absent: every build meets one designated requirement, so its Accessibility
+# permission survives rebuilds. The configuration's JSON Schema
 # is at share/alt/config.schema.json in the system profile. With `glove80.enable`, the keyboard's
 # firmware is at share/alt/glove80.uf2 there for `alt setup` to flash. The app logs to the
 # unified log. `self` is the alt flake.
@@ -42,11 +43,12 @@ in
 
     seed = lib.mkOption {
       type = lib.types.str;
-      example = "/Users/me/infrastructure.key";
+      default = "/var/db/alt/seed";
       description = ''
         Absolute path of the 64-hex-character seed file that the app's signing identity derives
-        from; activation reads it in place, after the activation's earlier steps, so a secrets
-        module may install it.
+        from. Activation writes it from random bytes when it is absent, readable by root alone,
+        and reads it in place after the activation's earlier steps, so a secrets module may
+        install one that several machines share.
       '';
     };
 
@@ -83,12 +85,16 @@ in
     environment.pathsToLink = [ "/share/alt" ];
 
     # Runs as root, after the activation's `mkAfter` steps (order 1500), such as a secrets module
-    # installing the seed. Derives the signing identity, which fails the activation when it cannot
+    # installing the seed. Writes the seed when it is absent, derives the signing identity, which fails the activation when it cannot
     # be derived, trusts its certificate for code signing, then copies and signs the app unless the
     # installed executable is this build, by its Mach-O UUID, and validly signed; the agent restarts
     # onto a changed certificate or app.
     system.activationScripts.postActivation.text = lib.mkOrder 1600 ''
       alt_restart=
+      if [ ! -e ${lib.escapeShellArg service.seed} ]; then
+        /usr/bin/install -d -m 0700 "$(/usr/bin/dirname ${lib.escapeShellArg service.seed})"
+        (umask 077 && /usr/bin/openssl rand -hex 32 > ${lib.escapeShellArg service.seed})
+      fi
       alt_identity=$(${service.package}/bin/signing-identity ${lib.escapeShellArg service.seed}) || {
         echo "alt: deriving the signing identity failed" >&2
         exit 1

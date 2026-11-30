@@ -78,7 +78,6 @@ A command is a verb, `{ verb = argument }`, or a list of them.
 ```nix
 services.alt = {
   enable = true;
-  seed = "/path/to/seed";
   glove80.enable = true;
 };
 ```
